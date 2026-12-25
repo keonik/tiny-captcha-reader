@@ -1,0 +1,2 @@
+class ExportError(ValueError):
+    pass

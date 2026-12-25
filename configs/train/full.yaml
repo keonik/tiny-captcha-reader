@@ -1,0 +1,5 @@
+# The longer run. Generate with `--train-size 120000` first.
+epochs: 8
+batch: 128
+lr: 0.002
+augment: { affine: true, brightness: true, noise: true, channel_swap: true, lines: false }

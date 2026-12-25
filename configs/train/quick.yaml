@@ -1,0 +1,5 @@
+# Small demo run over the 40,000 images of configs/generate/demo.yaml.
+epochs: 5
+batch: 128
+lr: 0.002
+augment: { affine: true, brightness: true, noise: true, channel_swap: true, lines: false }

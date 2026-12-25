@@ -1,0 +1,24 @@
+# Runs on GitHub-hosted macOS (free for public repos). Optional: scripts/check.sh does the same locally.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - uses: oven-sh/setup-bun@v2
+      - run: scripts/check.sh

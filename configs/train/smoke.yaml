@@ -1,0 +1,7 @@
+# One tiny epoch on the CPU, for scripts/check.sh.
+epochs: 1
+batch: 16
+width_mult: 0.25
+hidden: 16
+device: cpu
+workers: 1

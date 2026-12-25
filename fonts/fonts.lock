@@ -1,0 +1,7 @@
+# Vendored unmodified. name | url | sha256 | file
+# DejaVu comes from the release archive; its sha256 is that of the extracted file.
+DejaVu Sans Bold | https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip | e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724 | fonts/dejavu/DejaVuSans-Bold.ttf
+PT Serif Bold | https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ptserif/PT_Serif-Web-Bold.ttf | 038ba7336bd7ea14f12ad155bed51a4345cac5153275d521dec3ba04021c526e | fonts/ptserif/PT_Serif-Web-Bold.ttf
+Fira Sans Bold | https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/firasans/FiraSans-Bold.ttf | a4d8e149ecdd4874a0726eb0af894488b3b31c423d6b0017c8f415ed1b795b45 | fonts/firasans/FiraSans-Bold.ttf
+IBM Plex Mono Bold | https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexmono/IBMPlexMono-Bold.ttf | ac27abd6450a64dd94467580a02fe6235156d5b92f2926ebbc8e7489df64e0be | fonts/ibmplexmono/IBMPlexMono-Bold.ttf
+Poppins Bold | https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/poppins/Poppins-Bold.ttf | 983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c | fonts/poppins/Poppins-Bold.ttf

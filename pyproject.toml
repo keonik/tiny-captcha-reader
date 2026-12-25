@@ -1,0 +1,37 @@
+[project]
+name = "tiny-captcha-reader"
+version = "0.1.0"
+description = "Train a tiny captcha reader on generated captchas, or on your own labelled images."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2",
+    "onnx>=1.17",
+    "onnxruntime>=1.20",
+    "pillow>=11",
+    "pyyaml>=6",
+    "torch>=2.6",
+]
+
+[project.scripts]
+captcha-reader = "captcha_reader.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/captcha_reader"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
