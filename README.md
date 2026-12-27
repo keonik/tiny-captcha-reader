@@ -4,6 +4,8 @@ Train a tiny captcha reader on generated captchas, or on your own labelled image
 dataset contract with a validator, a small convolutional CTC model, evaluation, ONNX export, and
 inference in Python and Bun.
 
+Read the write-up [on my site](https://jfay.dev/blog/training-a-tiny-captcha-reader/), or see more of my work at [jfay.dev](https://jfay.dev).
+
 ## Responsible use
 
 > For learning and research, and for systems you own or have written permission to test. Do not use it
