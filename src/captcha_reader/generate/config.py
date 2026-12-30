@@ -18,8 +18,8 @@ class Canvas:
 
 @dataclass(frozen=True)
 class Warp:
-    amplitude: Range  # pixels
-    period: Range  # pixels
+    amplitude: Range
+    period: Range
 
 
 @dataclass(frozen=True)
@@ -36,17 +36,17 @@ class GenerateConfig:
     canvas: Canvas
     alphabet: str
     length: Length
-    fonts: list[str]  # paths relative to the config file
+    fonts: list[str]
     splits: Splits
     font_size: IntRange
-    spacing: IntRange  # pixels between characters; negative overlaps them
-    rotation: float  # largest rotation either way, degrees
+    spacing: IntRange
+    rotation: float
     warp: Warp
     lines: IntRange
     line_width: IntRange
-    dots: Range  # fraction of pixels
-    blur: Range  # Gaussian radius
-    background: IntRange  # each colour channel
+    dots: Range
+    blur: Range
+    background: IntRange
     text: IntRange
     line_colour: IntRange
     length_weights: list[float] | None = None

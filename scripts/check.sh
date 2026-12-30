@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# Everything CI runs, in one command: scripts/check.sh
-# The same checks in a throwaway Linux container: DOCKER_CONTEXT=<context> scripts/check.sh --linux
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}" # leave the machine usable
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
 
 if [[ ${1:-} == --linux ]]; then
-  # Required, so that a container never starts somewhere by accident.
   : "${DOCKER_CONTEXT:?set DOCKER_CONTEXT to the docker context to run in (docker context ls)}"
   printf '%s\n' \
     'FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim' \
@@ -25,7 +22,7 @@ uv run ruff format --check .
 uv run scripts/comments.sh check
 uv run scripts/comments.test.sh
 (cd examples/bun && bun install --frozen-lockfile && bun test)
-uv run pytest -q -rs # includes the Python and TypeScript parity test
+uv run pytest -q -rs
 
 echo "== smoke: generate, validate, train, eval, export, read (CPU)"
 tmp=$(mktemp -d)

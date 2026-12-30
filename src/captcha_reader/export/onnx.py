@@ -10,7 +10,6 @@ from captcha_reader.data.preprocess import VERSION
 from captcha_reader.export.errors import ExportError
 from captcha_reader.train.checkpoint import load_model
 
-# The TorchScript-based exporter (dynamo=False) at opset 17 is what has been checked here.
 OPSET = 17
 TOLERANCE = 1e-3
 

@@ -5,7 +5,7 @@ from collections import Counter
 import numpy as np
 
 THRESHOLDS = (0.0, 0.5, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99)
-NOTHING = ""  # the missing side of an inserted or dropped character
+NOTHING = ""
 
 
 def align(truth: str, read: str) -> list[tuple[str, str]]:

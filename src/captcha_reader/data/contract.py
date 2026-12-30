@@ -8,7 +8,7 @@ from captcha_reader.config import ConfigError, load_config
 
 FORMAT = 1
 SPLITS = ("train", "val", "test")
-OPTIONAL_SPLITS = ("test_unseen_font",)  # checked and evaluated when present
+OPTIONAL_SPLITS = ("test_unseen_font",)
 
 
 class DatasetError(ValueError):

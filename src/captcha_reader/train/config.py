@@ -18,17 +18,17 @@ class Augment:
 @dataclass(frozen=True)
 class TrainConfig:
     epochs: int
-    input_size: tuple[int, int] = (64, 192)  # height, width
+    input_size: tuple[int, int] = (64, 192)
     width_mult: float = 1.0
     hidden: int = 128
     batch: int = 128
     lr: float = 2e-3
     weight_decay: float = 1e-2
-    warmup: float = 0.15  # fraction of steps spent raising the learning rate
+    warmup: float = 0.15
     grad_clip: float = 5.0
     seed: int = 0
-    device: str = "auto"  # auto, cpu, mps or cuda
-    workers: int = 4  # processes that decode images
+    device: str = "auto"
+    workers: int = 4
     augment: Augment = field(default_factory=Augment)
 
 

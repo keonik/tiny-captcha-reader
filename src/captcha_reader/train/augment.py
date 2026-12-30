@@ -45,7 +45,6 @@ def _affine(x: torch.Tensor) -> torch.Tensor:
     theta[:, 1, 1] = torch.cos(angle) / scale
     theta[:, 1, 2] = spread(0.12)
     grid = F.affine_grid(theta, list(x.shape), align_corners=False)
-    # MPS has reflection padding for grid_sample but not every other mode.
     return F.grid_sample(x, grid, padding_mode="reflection", align_corners=False)
 
 

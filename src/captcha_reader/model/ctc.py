@@ -8,7 +8,7 @@ import numpy as np
 @dataclass(frozen=True)
 class Read:
     text: str
-    confidence: float  # probability of the best path
+    confidence: float
     min_char_confidence: float
 
 

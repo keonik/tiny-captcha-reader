@@ -31,7 +31,7 @@ def open_rgb(path: Path) -> Image.Image:
     try:
         image = Image.open(io.BytesIO(data), formats=("PNG", "JPEG"))
         image.load()
-    except Exception as error:  # Pillow raises many types for damaged input
+    except Exception as error:
         raise ImageError(f"undecodable image: {error}") from error
     if image.mode not in ("L", "LA", "RGB", "RGBA"):
         raise ImageError(f"unsupported image mode {image.mode}")

@@ -1,5 +1,3 @@
-// Image -> model input and CTC decoding. Mirrors captcha_reader/data/preprocess.py and
-// captcha_reader/model/ctc.py step for step.
 import { decode } from "fast-png";
 
 export const PREPROCESSING_VERSION = 1;
@@ -22,7 +20,6 @@ export function areaWeights(
   });
 }
 
-/** Area-averaging downscale of packed RGB. */
 export function resizeArea(
   src: Uint8Array,
   srcWidth: number,
@@ -66,7 +63,6 @@ export function resizeArea(
   return out;
 }
 
-/** Decode an 8-bit gray, gray+alpha, RGB or RGBA PNG to packed RGB. Alpha is dropped. */
 export function pngToRgb(png: Uint8Array): { data: Uint8Array; width: number; height: number } {
   const image = decode(png);
   if (image.palette) throw new Error("unsupported PNG kind: palette");
@@ -82,7 +78,6 @@ export function pngToRgb(png: Uint8Array): { data: Uint8Array; width: number; he
   return { data, width, height };
 }
 
-/** PNG bytes -> 3xHxW float input in [-1, 1]. */
 export function pngToInput(png: Uint8Array, { width, height }: Size): Float32Array {
   const image = pngToRgb(png);
   const hwc = resizeArea(image.data, image.width, image.height, width, height);

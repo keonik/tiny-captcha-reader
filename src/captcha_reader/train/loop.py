@@ -100,7 +100,6 @@ def train(
         for step in range(steps):
             index = order[step * batch : (step + 1) * batch]
             x = make_batch(pixels[index], config.augment, device, rng)
-            # CTC loss runs on the CPU: it is missing or unreliable on some accelerators.
             logits = model(x).float().cpu().log_softmax(-1).permute(1, 0, 2)
             targets = torch.tensor([k for i in index for k in encoded[i]], dtype=torch.long)
             lengths = torch.tensor([len(encoded[i]) for i in index], dtype=torch.long)

@@ -1,5 +1,3 @@
-// Used by the cross-language parity test: bun dump.ts <model folder> <image.png> [...]
-// Prints, for each image, the input tensor and the text read from it.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pngToInput } from "./preprocess";

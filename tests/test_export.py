@@ -11,7 +11,7 @@ from PIL import Image
 
 from captcha_reader.cli import main
 from captcha_reader.data.contract import DatasetSpec, Length
-from captcha_reader.data.preprocess import load_pixels, normalise
+from captcha_reader.data.preprocess import load_pixels, normalise, resize_area
 from captcha_reader.export.errors import ExportError
 from captcha_reader.export.onnx import export_onnx
 from captcha_reader.infer import Reader
@@ -21,7 +21,6 @@ from captcha_reader.train.config import TrainConfig
 ROOT = Path(__file__).parents[1]
 BUN = ROOT / "examples/bun"
 FIXTURES = sorted((ROOT / "tests/fixtures").glob("*.png"))
-# The model input made from the five fixtures. A change means preprocessing changed: bump VERSION.
 TENSOR_HASH = "f63976f1e029857dccc719136ed4708edbb26384502b83a335757e8b7fb2ab8b"
 
 
@@ -129,3 +128,25 @@ def test_both_reject_the_same_images(exported, tmp_path, mode, size):
     result = bun("read.ts", exported, [path])
     assert result.returncode != 0, result.stdout
     assert "unsupported PNG kind" in result.stderr or "smaller" in result.stderr
+
+
+def test_resize_sums_taps_in_the_typescript_order_so_rounding_agrees(tmp_path):
+    if not shutil.which("bun") or not (BUN / "node_modules").exists():
+        pytest.skip("needs bun and `bun install` in examples/bun")
+    script = (
+        'import { readFileSync, writeFileSync } from "node:fs";'
+        'import { resizeArea } from "./preprocess";'
+        "const [source, target, ...size] = process.argv.slice(1);"
+        "const [w, h, outW, outH] = size.map(Number);"
+        "writeFileSync(target, resizeArea(readFileSync(source), w, h, outW, outH));"
+    )
+    rng = np.random.default_rng(0)
+    source, target = tmp_path / "in.rgb", tmp_path / "out.rgb"
+    for width, height, out_width, out_height in ((80, 37, 60, 16), (48, 67, 40, 37)):
+        rgb = rng.integers(0, 2, (height, width, 3), np.uint8) * 255
+        source.write_bytes(rgb.tobytes())
+        sizes = map(str, (width, height, out_width, out_height))
+        command = ["bun", "-e", script, str(source), str(target), *sizes]
+        result = subprocess.run(command, cwd=BUN, capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+        assert target.read_bytes() == resize_area(rgb, out_height, out_width).tobytes()

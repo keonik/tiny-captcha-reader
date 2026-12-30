@@ -163,3 +163,12 @@ def test_hashes_follow_content(dataset):
     after = validate(dataset.root).hashes
     assert before["train"] == after["train"]
     assert before["test"] != after["test"]
+
+
+@pytest.mark.parametrize("raised", [ValueError, SyntaxError, OverflowError])
+def test_any_exception_pillow_raises_for_damaged_input_is_reported(dataset, monkeypatch, raised):
+    def damaged(*args, **kwargs):
+        raise raised("damaged")
+
+    monkeypatch.setattr(Image, "open", damaged)
+    assert_error(dataset, "undecodable image: damaged")

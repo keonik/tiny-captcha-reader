@@ -16,7 +16,7 @@ from captcha_reader.data.contract import (
 )
 from captcha_reader.data.images import ImageError, manifest_hash, open_rgb, pixel_hash
 
-INPUT_SIZE = (64, 192)  # height, width
+INPUT_SIZE = (64, 192)
 SMALL_TEST_SPLIT = 500
 UNEVEN_CHARACTERS = 5.0
 ASPECT_FACTOR = 1.5
@@ -64,7 +64,7 @@ def validate(root: Path, input_size: tuple[int, int] = INPUT_SIZE) -> Report:
         report.errors.append(str(error))
         return report
 
-    seen: dict[str, Row] = {}  # pixel hash -> first row that used it
+    seen: dict[str, Row] = {}
     characters = {split: Counter() for split in (*SPLITS, *OPTIONAL_SPLITS)}
     odd_aspect = 0
     extra = [s for s in OPTIONAL_SPLITS if (root / f"{s}.jsonl").exists()]

@@ -1,4 +1,3 @@
-# Runs on GitHub-hosted macOS (free for public repos). Optional: scripts/check.sh does the same locally.
 name: ci
 on:
   push:
