@@ -40,7 +40,7 @@ def percentiles(call, rounds: int, warm_up: int = 5) -> dict:
 
 def peak_rss_mb() -> float:
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return peak / (1e6 if sys.platform == "darwin" else 1e3)  # bytes on macOS, KB on Linux
+    return peak / (1e6 if sys.platform == "darwin" else 1e3)
 
 
 def bench(run: Path, data: Path, threads: int = 1, rounds: int = 50) -> dict:

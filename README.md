@@ -85,6 +85,7 @@ DOCKER_CONTEXT=<context> scripts/check.sh --linux
 ## Documentation
 
 - [Bring your own data](docs/byo-data.md)
+- [Settings](docs/config.md)
 - [Dataset format](docs/dataset-format.md)
 - [Method](docs/method.md)
 - [Measured results](docs/results.md)

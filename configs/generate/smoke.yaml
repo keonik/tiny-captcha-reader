@@ -1,4 +1,3 @@
-# A few images, to check that the pipeline runs end to end. The reader learns nothing from these.
 seed: 1
 canvas: { width: 240, height: 80 }
 alphabet: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"

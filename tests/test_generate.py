@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from PIL import ImageFont
 
 from captcha_reader.cli import main
 from captcha_reader.config import ConfigError
@@ -11,11 +12,9 @@ from captcha_reader.data.images import manifest_hash, pixel_hash
 from captcha_reader.data.validate import validate
 from captcha_reader.generate.config import Splits, load_generate_config
 from captcha_reader.generate.dataset import GenerateError, generate
-from captcha_reader.generate.render import render
+from captcha_reader.generate.render import _font, render
 
 DEMO = Path(__file__).parents[1] / "configs/generate/demo.yaml"
-# The first 50 demo test images. CI runs this on Linux and macOS, so both must produce it.
-# It changes when the renderer, the demo config, a font, Pillow or numpy changes.
 SAMPLE_HASH = "1bfb6cffce1d0e6b15588ac0ead47e66ae6739689cbb1a2d4c5f68ded595ab0b"
 
 
@@ -126,3 +125,12 @@ def test_vendored_fonts_match_the_lock():
     )
     for _, _, digest, file in rows:
         assert hashlib.sha256((root / file).read_bytes()).hexdigest() == digest
+
+
+def test_glyphs_use_the_basic_layout_so_images_ignore_installed_shaping_libraries(
+    config, monkeypatch
+):
+    asked = {}
+    monkeypatch.setattr(ImageFont, "truetype", lambda *args, **kwargs: asked.update(kwargs))
+    _font.__wrapped__(config.fonts[0], 40)
+    assert asked["layout_engine"] == ImageFont.Layout.BASIC

@@ -1,4 +1,3 @@
-# Small demo run over the 40,000 images of configs/generate/demo.yaml.
 epochs: 5
 batch: 128
 lr: 0.002

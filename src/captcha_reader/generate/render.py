@@ -13,7 +13,6 @@ from captcha_reader.generate.config import GenerateConfig
 
 @lru_cache(maxsize=256)
 def _font(path: str, size: int) -> ImageFont.FreeTypeFont:
-    # The basic layout engine does not depend on which shaping libraries a machine has.
     return ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.BASIC)
 
 
@@ -56,7 +55,6 @@ def _draw_text(rng: random.Random, config: GenerateConfig, canvas, label, fonts)
     gaps = [rng.randint(*config.spacing) for _ in glyphs[1:]]
     total = sum(g.shape[1] for g in glyphs) + sum(gaps)
     margin = 6
-    # Characters that would run off the canvas are squeezed together instead.
     squeeze = min(1.0, (width - 2 * margin) / total)
     free = max(0, width - 2 * margin - total)
     cursor = float(margin + rng.randint(0, free))

@@ -31,7 +31,6 @@ def _validate(args: argparse.Namespace) -> int:
 
 
 def _train(args: argparse.Namespace) -> int:
-    # Imported here so that `generate` and `validate` start without loading torch.
     from captcha_reader.train.config import load_train_config
     from captcha_reader.train.loop import train
 

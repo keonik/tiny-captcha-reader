@@ -33,7 +33,6 @@ def resize_area(rgb: np.ndarray, height: int, width: int) -> np.ndarray:
         raise ImageError(
             f"{source_width}x{source_height} is smaller than the {width}x{height} input"
         )
-    # Sum one tap at a time, in the same order as the TypeScript, so rounding agrees.
     indices, weights = area_weights(source_width, width)
     horizontal = np.zeros((source_height, width, 3), np.float64)
     for k in range(indices.shape[1]):

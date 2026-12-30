@@ -1,4 +1,3 @@
-// Read captchas with an exported model:  bun read.ts <model folder> <image.png> [...]
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as ort from "onnxruntime-node";

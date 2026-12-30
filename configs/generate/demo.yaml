@@ -1,4 +1,3 @@
-# Made-up captchas for the demo. Paths are relative to this file.
 seed: 20260101
 canvas: { width: 240, height: 80 }
 alphabet: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -8,7 +7,6 @@ fonts:
   - ../../fonts/ptserif/PT_Serif-Web-Bold.ttf
   - ../../fonts/firasans/FiraSans-Bold.ttf
   - ../../fonts/ibmplexmono/IBMPlexMono-Bold.ttf
-# Never drawn in train, val or test.
 unseen_fonts:
   - ../../fonts/poppins/Poppins-Bold.ttf
 splits: { train: 40000, val: 1000, test: 1000, test_unseen_font: 500 }

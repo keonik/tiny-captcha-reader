@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-SUB = 16  # sampling positions per pixel
+SUB = 16
 
 
 def sample(source: np.ndarray, xs: np.ndarray, ys: np.ndarray) -> np.ndarray:

@@ -1,5 +1,6 @@
 import json
 from dataclasses import asdict
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -9,6 +10,7 @@ from PIL import Image
 from captcha_reader.cli import main
 from captcha_reader.data.contract import DatasetError, DatasetSpec, Length, load_spec
 from captcha_reader.data.validate import validate
+from captcha_reader.eval import bench
 from captcha_reader.eval.metrics import align, bootstrap_interval, edit_distance, score
 from captcha_reader.eval.report import evaluate
 from captcha_reader.train.checkpoint import Run, new_model, save_run
@@ -78,3 +80,10 @@ def test_bench(dataset, untrained, capsys):
     result = json.loads(capsys.readouterr().out)
     assert result["threads"] == 1
     assert result["inference_batch_32"]["p50_ms"] > 0
+
+
+@pytest.mark.parametrize(("platform", "maxrss"), [("darwin", 5_000_000), ("linux", 5_000)])
+def test_ru_maxrss_is_bytes_on_macos_and_kilobytes_on_linux(monkeypatch, platform, maxrss):
+    monkeypatch.setattr(bench.sys, "platform", platform)
+    monkeypatch.setattr(bench.resource, "getrusage", lambda _: SimpleNamespace(ru_maxrss=maxrss))
+    assert bench.peak_rss_mb() == 5
