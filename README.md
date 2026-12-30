@@ -71,7 +71,7 @@ For the full run, generate with `--train-size 120000` into a new folder and trai
 scripts/check.sh
 ```
 
-Needs uv and Bun. It runs lint, the tests, the Bun tests and the Python and TypeScript parity test,
+Needs uv, Bun, git and jq. It runs lint, the comment check, the tests, the Bun tests and the Python and TypeScript parity test,
 then a tiny generate, validate, train, eval, export and read on the CPU. CI runs this same script, so
 CI is optional.
 
