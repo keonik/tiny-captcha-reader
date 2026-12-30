@@ -25,7 +25,9 @@ scripts/check.sh
 - A change to preprocessing must be made in Python and TypeScript, bump `VERSION` in
   `captcha_reader/data/preprocess.py` and `PREPROCESSING_VERSION` in `examples/bun/preprocess.ts`,
   and update `TENSOR_HASH` in `tests/test_export.py`.
-- Fonts are vendored unmodified, with their licence file and a line in `fonts/fonts.lock`.
+- Fonts are vendored unmodified, with their licence file and a line in `fonts/fonts.lock`. The
+  columns are `name | url | sha256 | file`. The hash is that of the font file itself, also when the
+  URL is a release archive, as for DejaVu.
 
 ## Comments
 
