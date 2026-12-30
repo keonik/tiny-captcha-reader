@@ -26,3 +26,13 @@ scripts/check.sh
   `captcha_reader/data/preprocess.py` and `PREPROCESSING_VERSION` in `examples/bun/preprocess.ts`,
   and update `TENSOR_HASH` in `tests/test_export.py`.
 - Fonts are vendored unmodified, with their licence file and a line in `fonts/fonts.lock`.
+
+## Comments
+
+Write no new comments in Python, TypeScript, JavaScript, shell or YAML. Put a reason in a name, a
+test name, an ADR under `docs/adr/` or a `wiki/decision-*.md` page. Docstrings and tool directives
+such as `# noqa` are not counted.
+
+`scripts/comments.sh check` holds the old comments in `comment-baseline.json`, a per-file count that
+may only go down. When it reports a stale baseline, run `uv run scripts/comments.sh baseline`. A
+renamed file carries its entry by hand.

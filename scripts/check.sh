@@ -10,17 +10,20 @@ if [[ ${1:-} == --linux ]]; then
   : "${DOCKER_CONTEXT:?set DOCKER_CONTEXT to the docker context to run in (docker context ls)}"
   printf '%s\n' \
     'FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim' \
-    'COPY --from=oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun' |
+    'COPY --from=oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun' \
+    'RUN apt-get update && apt-get install -y --no-install-recommends git jq' |
     docker build -q -t captcha-reader-check -
   git ls-files -z | COPYFILE_DISABLE=1 xargs -0 tar c |
     docker run --rm -i --cpus 4 --memory 6g captcha-reader-check \
-      sh -c 'mkdir /w && cd /w && tar x && UV_LINK_MODE=copy scripts/check.sh'
+      sh -c 'mkdir /w && cd /w && tar x && git init -q && UV_LINK_MODE=copy scripts/check.sh'
   exit
 fi
 
 uv sync --locked
 uv run ruff check .
 uv run ruff format --check .
+uv run scripts/comments.sh check
+uv run scripts/comments.test.sh
 (cd examples/bun && bun install --frozen-lockfile && bun test)
 uv run pytest -q -rs # includes the Python and TypeScript parity test
 

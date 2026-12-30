@@ -18,7 +18,7 @@ dependencies = [
 captcha-reader = "captcha_reader.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+dev = ["ast-grep-cli>=0.39", "pytest>=8", "ruff>=0.8"]
 
 [build-system]
 requires = ["hatchling"]
