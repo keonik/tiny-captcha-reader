@@ -1,0 +1,123 @@
+namespace reader_engine
+
+priv fn word_to(mut out: std.bytes.Bytes, v: u32) {
+    out.push_u32_le(v)
+}
+
+priv fn weights_to(mut out: std.bytes.Bytes, quantised: bool, cout: u64, count: u64) {
+    if quantised {
+        for _ in 0..cout {
+            out.push_u32_le(0.01f32.to_bits())
+        }
+        for i in 0..count {
+            out.push_byte((i % 251).to_u8())
+        }
+    } else {
+        for i in 0..count {
+            out.push_u32_le((0.001f32 * (i % 13).to_f32()).to_bits())
+        }
+    }
+    for _ in 0..cout {
+        out.push_u32_le(0.5f32.to_bits())
+    }
+}
+
+priv fn one_of_each_layer(quantised: bool) -> Vec<u8> {
+    let out = std.bytes.Bytes.new()
+    out.push_str("CTCR")
+    for v in [1u32, if quantised { 1u32 } else { 0u32 }, 4u32, 8u32, 5u32] {
+        word_to(mut out, v)
+    }
+    out.push_str("ABCD")
+    word_to(mut out, 6u32)
+    for v in [1u32, 3u32, 8u32] {
+        word_to(mut out, v)
+    }
+    weights_to(mut out, quantised, 8, 8 * 3 * 9)
+    for v in [2u32, 2u32, 1u32, 3u32] {
+        word_to(mut out, v)
+    }
+    for v in [4u32, 16u32, 8u32, 1u32] {
+        word_to(mut out, v)
+    }
+    weights_to(mut out, quantised, 8, 8 * 16)
+    for v in [5u32, 8u32, 5u32, 2u32] {
+        word_to(mut out, v)
+    }
+    weights_to(mut out, quantised, 8, 8 * 8 * 5)
+    for v in [4u32, 8u32, 5u32, 0u32] {
+        word_to(mut out, v)
+    }
+    weights_to(mut out, quantised, 5, 5 * 8)
+    out.into_vec()
+}
+
+priv fn filled(n: u64) -> Vec<f32> {
+    let out: Vec<f32> = []
+    for i in 0..n {
+        out.push((i % 7).to_f32() * 0.1f32)
+    }
+    out
+}
+
+priv fn plans_packs_and_runs(model: [u8]) -> bool {
+    try {
+        let plan = plan_of(model)?
+        let weights = filled(plan.weight_len)
+        pack_all(model, plan, mut weights)
+        let input = filled(3 * plan.height * plan.width)
+        let logits = filled(plan.steps * plan.classes)
+        let a = filled(plan.activation_len)
+        let b = filled(plan.activation_len)
+        let padded = filled(plan.padded_len)
+        let trace = std.bytes.Bytes.new()
+        run(plan, weights, input, mut logits, mut a, mut b, mut padded, true, mut trace)
+        true
+    } catch {
+        BadModel { .. } => false
+    }
+}
+
+test "a whole model is read and run" {
+    assert plans_packs_and_runs(one_of_each_layer(false))
+    assert plans_packs_and_runs(one_of_each_layer(true))
+}
+
+test "every truncation is refused" {
+    for quantised in [false, true] {
+        let model = one_of_each_layer(quantised)
+        for n in 0..model.len() {
+            assert !plans_packs_and_runs(model.view_of()[0..n])
+        }
+    }
+}
+
+test "bytes to spare are refused" {
+    let model = one_of_each_layer(false)
+    model.push(0u8)
+    assert !plans_packs_and_runs(model)
+}
+
+test "no single corrupted word traps" {
+    let model = one_of_each_layer(true)
+    let refused: u64 = 0
+    for at in 0..model.len() - 3 {
+        for v in [0u8, 1u8, 2u8, 3u8, 7u8, 8u8, 64u8, 255u8] {
+            let was = model[at]
+            model[at] = v
+            if !plans_packs_and_runs(model) { refused += 1 }
+            model[at] = was
+        }
+    }
+    assert refused > 0
+}
+
+test "huge counts are refused before anything is allocated" {
+    let model = one_of_each_layer(false)
+    for at in [12u64, 16u64, 20u64, 28u64, 32u64, 36u64, 40u64] {
+        let was = model[at + 3]
+        model[at + 3] = 127u8
+        assert !plans_packs_and_runs(model)
+        model[at + 3] = was
+    }
+}

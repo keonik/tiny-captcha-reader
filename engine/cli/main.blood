@@ -1,0 +1,69 @@
+namespace reader_engine.cli
+
+priv fn floats(bytes: [u8]) -> Vec<f32> {
+    let out: Vec<f32> = Vec.with_capacity(bytes.len() / 4)
+    let r = std.bytes.Reader.new(bytes)
+    while r.u32_le() is .Some(bits) {
+        out.push(std.f32.from_bits(bits))
+    }
+    out
+}
+
+priv fn zeros(n: u64) -> Vec<f32> {
+    let out: Vec<f32> = Vec.with_capacity(n)
+    for _ in 0..n {
+        out.push(0.0f32)
+    }
+    out
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() < 3 {
+            std.sys.Stdio.eprintln("usage: reader-engine MODEL INPUTS OUT [TRACE]")
+            return 2
+        }
+        try {
+            drive(args)?
+        } catch {
+            std.sys.IoError { .. } => {
+                std.sys.Stdio.eprintln("the file would not give up its contents")
+                1
+            }
+            reader_engine.BadModel { .. } => {
+                std.sys.Stdio.eprintln("that is not a model; refused")
+                1
+            }
+        }
+    }
+}
+
+priv fn drive(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, reader_engine.BadModel } {
+    let model = std.sys.Fs.read(args[0])?
+    let inputs = floats(std.sys.Fs.read(args[1])?)
+    let plan = reader_engine.plan_of(model)?
+    let weights = zeros(plan.weight_len)
+    reader_engine.pack_all(model, plan, mut weights)
+    let size = 3 * plan.height * plan.width
+    if inputs.len() % size != 0 {
+        std.sys.Stdio.eprintln("the inputs are not a whole number of images")
+        return 1
+    }
+    let logits = zeros(plan.steps * plan.classes)
+    let a = zeros(plan.activation_len)
+    let b = zeros(plan.activation_len)
+    let padded = zeros(plan.padded_len)
+    let out = std.bytes.Bytes.new()
+    let trace = std.bytes.Bytes.new()
+    let tracing = args.len() > 3
+    for i in 0..inputs.len() / size {
+        reader_engine.run(plan, weights, inputs.view_of()[i * size..(i + 1) * size], mut logits, mut a, mut b, mut padded, tracing && i == 0, mut trace)
+        for v in logits {
+            out.push_u32_le(v.to_bits())
+        }
+    }
+    std.sys.Fs.write(args[2], out.into_vec())?
+    if tracing { std.sys.Fs.write(args[3], trace.into_vec())? }
+    0
+}

@@ -14,11 +14,16 @@ Read the write-up [on my site](https://jfay.dev/blog/training-a-tiny-captcha-rea
 > The project ships no site-specific models, data or integrations, and does not accept contributions
 > that add them.
 
+The [browser demo](demo/README.md) does ship a trained model, under Apache-2.0, and anyone who opens
+the page can download it. It learned only from this repository's generator. It cannot read what that
+generator did not draw: other sites' captchas, photographs, handwriting, lower case, punctuation or
+any length but five characters. In a font it never trained on it reads about 87 in 100 exactly.
+
 More in [docs/responsible-use.md](docs/responsible-use.md).
 
 ## Quickstart
 
-Needs [uv](https://docs.astral.sh/uv/). No weights are shipped: you train them here.
+Needs [uv](https://docs.astral.sh/uv/). The repository holds no weights: you train them here.
 
 ```bash
 uv sync
@@ -89,6 +94,7 @@ DOCKER_CONTEXT=<context> scripts/check.sh --linux
 - [Dataset format](docs/dataset-format.md)
 - [Method](docs/method.md)
 - [Measured results](docs/results.md)
+- [Browser demo](demo/README.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Licence

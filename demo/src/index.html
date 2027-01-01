@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>A tiny model reads captchas in your browser</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-state="loading">
+<header class="top"><nav>
+  <a class="home" href="https://jfay.dev/">John Fay</a>
+  <a href="https://jfay.dev/blog/training-a-tiny-captcha-reader/">Read the post</a>
+</nav></header>
+<main>
+  <div class="intro">
+    <h1>A tiny model reads captchas in your browser</h1>
+    <p class="lead">My own generator draws them, five characters each, and the model learned only from those. There is no upload.</p>
+  </div>
+
+  <section class="stage" aria-label="The reader">
+    <figure class="cap"><img id="cap" src="first.png" width="240" height="80" alt="Generated captcha"><i class="scan"></i></figure>
+    <ol class="read" id="read"></ol>
+    <p class="verdict" id="verdict" role="status">Loading the model</p>
+    <div class="bar" id="bar" role="progressbar" aria-label="Loading the model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+  </section>
+
+  <div class="do">
+    <button id="next" type="button" disabled>Loading</button>
+    <label class="keep"><input id="auto" type="checkbox" role="switch"> Keep reading</label>
+  </div>
+
+  <ul class="facts" id="facts" hidden></ul>
+
+  <section class="before" id="before" hidden><h2>Read before this</h2><ol id="past"></ol></section>
+
+  <section class="more">
+    <h2>What it cannot read</h2>
+    <p>Anything my generator did not draw: other sites’ captchas, photographs, handwriting, lower case, punctuation, or any length but five characters.</p>
+    <p>This is not the model in the blog post. That one reads six characters.</p>
+    <h2>What is in the box</h2>
+    <p>A small convolutional model, run by an engine written in Blood and compiled to WebAssembly. It reads; it does not comment.</p>
+    <p><a href="model/model-int8.ctcr" download>Download the model</a></p>
+    <p class="legal">For learning and research, and for systems you own or have written permission to test. <a href="LICENSE.txt">Licence</a> <a href="NOTICES.txt">Notices</a></p>
+  </section>
+</main>
+</body>
+</html>

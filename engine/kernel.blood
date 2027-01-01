@@ -1,0 +1,112 @@
+namespace reader_engine
+
+@inline(always)
+priv fn get(xs: [f32], at: u64) -> simd<f32, 4> {
+    std.simd.f32x4.load_slice(xs, at)
+}
+
+@inline(always)
+priv fn put(v: simd<f32, 4>, mut xs: [f32], at: u64) {
+    std.simd.f32x4.store_slice(v, mut xs, at)
+}
+
+@inline(always)
+priv fn splat(x: f32) -> simd<f32, 4> {
+    std.simd.f32x4.splat(x)
+}
+
+@inline(always)
+priv fn madd(acc: simd<f32, 4>, a: simd<f32, 4>, b: simd<f32, 4>) -> simd<f32, 4> {
+    std.simd.f32x4.add(acc, std.simd.f32x4.mul(a, b))
+}
+
+@inline(always)
+priv fn settle(v: simd<f32, 4>, floor: f32) -> simd<f32, 4> {
+    std.simd.f32x4.max(v, splat(floor))
+}
+
+priv fn tile4(x: [f32], base: u64, cin: u64, taps: [u64], w: [f32], bias: [f32], mut out: [f32], at: u64, stride: u64, floor: f32) {
+    let a0 = get(bias, 0)
+    let a1 = get(bias, 4)
+    let b0 = a0
+    let b1 = a1
+    let c0 = a0
+    let c1 = a1
+    let d0 = a0
+    let d1 = a1
+    let wi: u64 = 0
+    for t in 0..taps.len() {
+        let from = base + taps[t]
+        let pa = x[from..from + cin]
+        let pb = x[from + cin..from + 2 * cin]
+        let pc = x[from + 2 * cin..from + 3 * cin]
+        let pd = x[from + 3 * cin..from + 4 * cin]
+        for c in 0..cin {
+            let w0 = get(w, wi)
+            let w1 = get(w, wi + 4)
+            wi += 8
+            let va = splat(pa[c])
+            a0 = madd(a0, w0, va)
+            a1 = madd(a1, w1, va)
+            let vb = splat(pb[c])
+            b0 = madd(b0, w0, vb)
+            b1 = madd(b1, w1, vb)
+            let vc = splat(pc[c])
+            c0 = madd(c0, w0, vc)
+            c1 = madd(c1, w1, vc)
+            let vd = splat(pd[c])
+            d0 = madd(d0, w0, vd)
+            d1 = madd(d1, w1, vd)
+        }
+    }
+    put(settle(a0, floor), mut out, at)
+    put(settle(a1, floor), mut out, at + 4)
+    put(settle(b0, floor), mut out, at + stride)
+    put(settle(b1, floor), mut out, at + stride + 4)
+    put(settle(c0, floor), mut out, at + 2 * stride)
+    put(settle(c1, floor), mut out, at + 2 * stride + 4)
+    put(settle(d0, floor), mut out, at + 3 * stride)
+    put(settle(d1, floor), mut out, at + 3 * stride + 4)
+}
+
+priv fn tile1(x: [f32], base: u64, cin: u64, taps: [u64], w: [f32], bias: [f32], mut out: [f32], at: u64, floor: f32) {
+    let a0 = get(bias, 0)
+    let a1 = get(bias, 4)
+    let wi: u64 = 0
+    for t in 0..taps.len() {
+        let pa = x[base + taps[t]..base + taps[t] + cin]
+        for c in 0..cin {
+            let va = splat(pa[c])
+            a0 = madd(a0, get(w, wi), va)
+            a1 = madd(a1, get(w, wi + 4), va)
+            wi += 8
+        }
+    }
+    put(settle(a0, floor), mut out, at)
+    put(settle(a1, floor), mut out, at + 4)
+}
+
+priv fn tapped(x: [f32], rows: u64, cols: u64, span: u64, cin: u64, taps: [u64], packed: [f32], cout: u64, relu: bool, mut out: [f32]) {
+    let blocks = blocks_of(cout)
+    let stride = blocks * BLOCK
+    let per_block = taps.len() * cin * BLOCK
+    let floor = if relu { 0.0f32 } else { std.f32.NEG_INFINITY }
+    let whole = cols - cols % 4
+    for r in 0..rows {
+        for n0 in 0..whole / 4 {
+            let n = n0 * 4
+            for k in 0..blocks {
+                let w = packed[k * per_block..(k + 1) * per_block]
+                let bias = packed[blocks * per_block + k * BLOCK..blocks * per_block + (k + 1) * BLOCK]
+                tile4(x, (r * span + n) * cin, cin, taps, w, bias, mut out, (r * cols + n) * stride + k * BLOCK, stride, floor)
+            }
+        }
+        for n in whole..cols {
+            for k in 0..blocks {
+                let w = packed[k * per_block..(k + 1) * per_block]
+                let bias = packed[blocks * per_block + k * BLOCK..blocks * per_block + (k + 1) * BLOCK]
+                tile1(x, (r * span + n) * cin, cin, taps, w, bias, mut out, (r * cols + n) * stride + k * BLOCK, floor)
+            }
+        }
+    }
+}

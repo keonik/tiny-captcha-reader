@@ -6,6 +6,13 @@
 > The project ships no site-specific models, data or integrations, and does not accept contributions
 > that add them.
 
+## The model in the browser demo
+
+The [browser demo](../demo/README.md) does ship a trained model, under Apache-2.0, and anyone who
+opens the page can download it. It learned only from this repository's generator. It cannot read what
+that generator did not draw: other sites' captchas, photographs, handwriting, lower case, punctuation
+or any length but five characters. In a font it never trained on it reads about 87 in 100 exactly.
+
 ## Before you point it at anything
 
 - Do you own the system, or hold written permission to test it?

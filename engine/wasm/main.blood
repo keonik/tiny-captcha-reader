@@ -1,0 +1,71 @@
+namespace reader_engine.wasm
+
+priv const WRONG_SIZE: i32 = 10
+
+priv fn code(why: reader_engine.Refusal) -> i32 {
+    match why {
+        .Truncated => 1,
+        .NotAModel => 2,
+        .BadShape => 3,
+        .TooBig => 4,
+        .Trailing => 5,
+    }
+}
+
+priv fn open(model: [u8], mut info: [u32]) -> i32 fails { reader_engine.BadModel } {
+    let plan = reader_engine.plan_of(model)?
+    info[0] = plan.weight_len.to_u32()
+    info[1] = plan.activation_len.to_u32()
+    info[2] = plan.padded_len.to_u32()
+    info[3] = plan.height.to_u32()
+    info[4] = plan.width.to_u32()
+    info[5] = plan.steps.to_u32()
+    info[6] = plan.classes.to_u32()
+    info[7] = plan.alphabet_at.to_u32()
+    info[8] = if plan.quantised { 1u32 } else { 0u32 }
+    0i32
+}
+
+priv fn prepare(model: [u8], mut weights: [f32]) -> i32 fails { reader_engine.BadModel } {
+    let plan = reader_engine.plan_of(model)?
+    if weights.len() != plan.weight_len { return WRONG_SIZE }
+    reader_engine.pack_all(model, plan, mut weights)
+    0i32
+}
+
+priv fn infer(model: [u8], weights: [f32], input: [f32], mut logits: [f32], mut a: [f32], mut b: [f32], mut padded: [f32]) -> i32 fails { reader_engine.BadModel } {
+    let plan = reader_engine.plan_of(model)?
+    if weights.len() != plan.weight_len || input.len() != 3 * plan.height * plan.width || logits.len() != plan.steps * plan.classes { return WRONG_SIZE }
+    if a.len() < plan.activation_len || b.len() < plan.activation_len || padded.len() < plan.padded_len { return WRONG_SIZE }
+    let trace = std.bytes.Bytes.new()
+    reader_engine.run(plan, weights, input, mut logits, mut a, mut b, mut padded, false, mut trace)
+    0i32
+}
+
+@export("engine_open")
+pub fn engine_open(model: [u8], mut info: [u32]) -> i32 {
+    if info.len() < 9 { return WRONG_SIZE }
+    try {
+        open(model, mut info)?
+    } catch {
+        reader_engine.BadModel { why } => code(why)
+    }
+}
+
+@export("engine_prepare")
+pub fn engine_prepare(model: [u8], mut weights: [f32]) -> i32 {
+    try {
+        prepare(model, mut weights)?
+    } catch {
+        reader_engine.BadModel { why } => code(why)
+    }
+}
+
+@export("engine_run")
+pub fn engine_run(model: [u8], weights: [f32], input: [f32], mut logits: [f32], mut a: [f32], mut b: [f32], mut padded: [f32]) -> i32 {
+    try {
+        infer(model, weights, input, mut logits, mut a, mut b, mut padded)?
+    } catch {
+        reader_engine.BadModel { why } => code(why)
+    }
+}

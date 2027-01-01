@@ -1,0 +1,131 @@
+namespace reader_engine
+
+priv fn interleave(input: [f32], height: u64, width: u64, mut out: [f32]) {
+    let plane = height * width
+    for i in 0..plane {
+        out[i * 3] = input[i]
+        out[i * 3 + 1] = input[plane + i]
+        out[i * 3 + 2] = input[2 * plane + i]
+    }
+}
+
+priv fn border(x: [f32], layer: Layer, rows: u64, cols: u64, mut padded: [f32]) {
+    let c = layer.c
+    let span = layer.w + 2 * cols
+    for i in 0..(layer.h + 2 * rows) * span * c {
+        padded[i] = 0.0f32
+    }
+    for r in 0..layer.h {
+        let to = ((r + rows) * span + cols) * c
+        let from = r * layer.w * c
+        for i in 0..layer.w * c {
+            padded[to + i] = x[from + i]
+        }
+    }
+}
+
+priv fn max_pool(x: [f32], layer: Layer, mut out: [f32]) {
+    let c = layer.c
+    for r in 0..layer.oh {
+        for n in 0..layer.ow {
+            let to = (r * layer.ow + n) * c
+            let first = (r * layer.kh * layer.w + n * layer.kw) * c
+            for j in 0..c / 4 {
+                let at = j * 4
+                let best = std.simd.f32x4.load_slice(x, first + at)
+                for i in 0..layer.kh {
+                    for k in 0..layer.kw {
+                        best = std.simd.f32x4.max(best, std.simd.f32x4.load_slice(x, first + (i * layer.w + k) * c + at))
+                    }
+                }
+                std.simd.f32x4.store_slice(best, mut out, to + at)
+            }
+        }
+    }
+}
+
+priv fn columns_in_torch_order(x: [f32], layer: Layer, mut out: [f32]) {
+    for n in 0..layer.w {
+        for c in 0..layer.c {
+            for r in 0..layer.h {
+                out[n * layer.oc + c * layer.h + r] = x[(r * layer.w + n) * layer.c + c]
+            }
+        }
+    }
+}
+
+priv fn weighted(layer: Layer, x: [f32], weights: [f32], mut out: [f32], mut padded: [f32]) {
+    let taps = taps_of(layer)
+    let (rows, cols) = border_of(layer)
+    let span = layer.w + 2 * cols
+    let offsets: Vec<u64> = []
+    if layer.kind == CONV {
+        for i in 0..3u64 {
+            for j in 0..3u64 {
+                offsets.push((i * span + j) * layer.c)
+            }
+        }
+    } else {
+        for t in 0..taps {
+            offsets.push(t * layer.dilation * layer.c)
+        }
+    }
+    let packed = weights[layer.packed_at..layer.packed_at + blocks_of(layer.oc) * BLOCK * (taps * layer.c + 1)]
+    if rows + cols > 0 {
+        border(x, layer, rows, cols, mut padded)
+        tapped(padded, layer.oh, layer.ow, span, layer.c, offsets, packed, layer.oc, layer.relu, mut out)
+    } else {
+        tapped(x, layer.oh, layer.ow, span, layer.c, offsets, packed, layer.oc, layer.relu, mut out)
+    }
+    if layer.kind == RESIDUAL {
+        for i in 0..layer.ow * layer.oc {
+            out[i] += x[i]
+        }
+    }
+}
+
+priv fn step(layer: Layer, x: [f32], weights: [f32], mut out: [f32], mut padded: [f32]) {
+    if layer.kind == POOL {
+        max_pool(x, layer, mut out)
+    } else if layer.kind == COLUMNS {
+        columns_in_torch_order(x, layer, mut out)
+    } else {
+        weighted(layer, x, weights, mut out, mut padded)
+    }
+}
+
+pub fn output_len(layer: Layer) -> u64 {
+    layer.oh * layer.ow * blocks_of(layer.oc) * BLOCK
+}
+
+pub fn run(plan: Plan, weights: [f32], input: [f32], mut logits: [f32], mut a: [f32], mut b: [f32], mut padded: [f32], tracing: bool, mut trace: std.bytes.Bytes)
+    requires weights.len() == plan.weight_len && input.len() == 3 * plan.height * plan.width && logits.len() == plan.steps * plan.classes && a.len() >= plan.activation_len && b.len() >= plan.activation_len && padded.len() >= plan.padded_len
+{
+    interleave(input, plan.height, plan.width, mut a)
+    for i in 0..plan.layers.len() {
+        let layer = plan.layers[i]
+        if i % 2 == 0 {
+            step(layer, a, weights, mut b, mut padded)
+            if tracing { record(layer, b, mut trace) }
+        } else {
+            step(layer, b, weights, mut a, mut padded)
+            if tracing { record(layer, a, mut trace) }
+        }
+    }
+    let stride = blocks_of(plan.classes) * BLOCK
+    for t in 0..plan.steps {
+        for k in 0..plan.classes {
+            let i = t * stride + k
+            logits[t * plan.classes + k] = if plan.layers.len() % 2 == 0 { a[i] } else { b[i] }
+        }
+    }
+}
+
+priv fn record(layer: Layer, x: [f32], mut trace: std.bytes.Bytes) {
+    let stride = blocks_of(layer.oc) * BLOCK
+    for p in 0..layer.oh * layer.ow {
+        for c in 0..layer.oc {
+            trace.push_u32_le(x[p * stride + c].to_bits())
+        }
+    }
+}

@@ -10,3 +10,5 @@
 | What was measured? | [Measured results](../docs/results.md) |
 | What must change together? | [Contributing](../CONTRIBUTING.md) |
 | What is the project not for? | [Responsible use](../docs/responsible-use.md) |
+| What does the browser demo ship, and how is it built? | [Browser demo](../demo/README.md) |
+| How does the Blood engine read a model file? | [Engine](../engine/README.md) |

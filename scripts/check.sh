@@ -22,6 +22,7 @@ uv run ruff format --check .
 uv run scripts/comments.sh check
 uv run scripts/comments.test.sh
 (cd examples/bun && bun install --frozen-lockfile && bun test)
+bun test ./demo/src
 uv run pytest -q -rs
 
 echo "== smoke: generate, validate, train, eval, export, read (CPU)"
