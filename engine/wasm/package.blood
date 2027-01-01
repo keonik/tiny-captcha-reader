@@ -1,0 +1,6 @@
+Package {
+    name: "reader_engine.wasm"
+    version: "0.1.0"
+    deps: [Dep { name: "reader_engine" }]
+    ffi: Ffi { symbols: ["engine_*"], common: Link { ld_flags: ["--export-memory"] } }
+}

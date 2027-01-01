@@ -1,0 +1,553 @@
+{
+ "browser": "webkit",
+ "version": "27.2",
+ "network": "paced",
+ "samples": {
+  "ort-1t": [
+   {
+    "round": 0,
+    "load": 4.48046875,
+    "loadAfter": 4.76220703125,
+    "cold": 3877.88,
+    "warm": 1791,
+    "coldReady": 3861.42
+   },
+   {
+    "round": 1,
+    "load": 3.7646484375,
+    "loadAfter": 3.54296875,
+    "cold": 3307.38,
+    "warm": 1796.3,
+    "coldReady": 3291.16
+   },
+   {
+    "round": 2,
+    "load": 3.232421875,
+    "loadAfter": 3.21337890625,
+    "cold": 3304.22,
+    "warm": 1796.36,
+    "coldReady": 3287.7
+   },
+   {
+    "round": 3,
+    "load": 2.72509765625,
+    "loadAfter": 2.7470703125,
+    "cold": 3293.8,
+    "warm": 1795.14,
+    "coldReady": 3277.68
+   },
+   {
+    "round": 4,
+    "load": 3.7861328125,
+    "loadAfter": 3.72314453125,
+    "cold": 3295,
+    "warm": 1780.46,
+    "coldReady": 3278.56
+   }
+  ],
+  "ort-4t": [
+   {
+    "round": 0,
+    "load": 4.76220703125,
+    "loadAfter": 4.78076171875,
+    "cold": 3306.5,
+    "warm": 1791.32,
+    "coldReady": 3298.56
+   },
+   {
+    "round": 1,
+    "load": 3.6572265625,
+    "loadAfter": 3.7646484375,
+    "cold": 3289.52,
+    "warm": 1787.46,
+    "coldReady": 3281.38
+   },
+   {
+    "round": 2,
+    "load": 3.21337890625,
+    "loadAfter": 3.0361328125,
+    "cold": 3305.22,
+    "warm": 1787.64,
+    "coldReady": 3297.28
+   },
+   {
+    "round": 3,
+    "load": 2.87548828125,
+    "loadAfter": 2.72509765625,
+    "cold": 3299.2,
+    "warm": 1793.7,
+    "coldReady": 3291.2
+   },
+   {
+    "round": 4,
+    "load": 3.72314453125,
+    "loadAfter": 4.2255859375,
+    "cold": 3302.22,
+    "warm": 1783.14,
+    "coldReady": 3294.28
+   }
+  ],
+  "ort-webgpu": [
+   {
+    "round": 0,
+    "load": 4.78076171875,
+    "loadAfter": 5.1533203125,
+    "cold": 5842.08,
+    "warm": 3176.04,
+    "coldReady": 5829.66
+   },
+   {
+    "round": 1,
+    "load": 4.14794921875,
+    "loadAfter": 3.6572265625,
+    "cold": 4685.92,
+    "warm": 3179.32,
+    "coldReady": 4673.86
+   },
+   {
+    "round": 2,
+    "load": 3.0361328125,
+    "loadAfter": 2.72265625,
+    "cold": 4705.84,
+    "warm": 3182.92,
+    "coldReady": 4692.76
+   },
+   {
+    "round": 3,
+    "load": 3.859375,
+    "loadAfter": 4.6142578125,
+    "cold": 4697.12,
+    "warm": 3155.82,
+    "coldReady": 4684.76
+   },
+   {
+    "round": 4,
+    "load": 4.2255859375,
+    "loadAfter": 3.95703125,
+    "cold": 4690.52,
+    "warm": 3165.62,
+    "coldReady": 4678.08
+   }
+  ],
+  "ort-1t-int8": [
+   {
+    "round": 0,
+    "load": 5.1533203125,
+    "loadAfter": 4.900390625,
+    "cold": 2398.34,
+    "warm": 1802.56,
+    "coldReady": 2381.5
+   },
+   {
+    "round": 1,
+    "load": 4.07421875,
+    "loadAfter": 4.14794921875,
+    "cold": 2382.86,
+    "warm": 1789.88,
+    "coldReady": 2366.16
+   },
+   {
+    "round": 2,
+    "load": 2.72265625,
+    "loadAfter": 2.66455078125,
+    "cold": 2382.68,
+    "warm": 1800.32,
+    "coldReady": 2365.86
+   },
+   {
+    "round": 3,
+    "load": 3.84765625,
+    "loadAfter": 3.859375,
+    "cold": 2385.14,
+    "warm": 1799.88,
+    "coldReady": 2367.94
+   },
+   {
+    "round": 4,
+    "load": 3.95703125,
+    "loadAfter": 3.72021484375,
+    "cold": 2384.9,
+    "warm": 1802.96,
+    "coldReady": 2367.92
+   }
+  ],
+  "ort-1t-int8-compute": [
+   {
+    "round": 0,
+    "load": 4.900390625,
+    "loadAfter": 4.98828125,
+    "cold": 2421.3,
+    "warm": 1809.34,
+    "coldReady": 2401.2
+   },
+   {
+    "round": 1,
+    "load": 4.0810546875,
+    "loadAfter": 4.07421875,
+    "cold": 2391.08,
+    "warm": 1794.04,
+    "coldReady": 2371.22
+   },
+   {
+    "round": 2,
+    "load": 2.66455078125,
+    "loadAfter": 2.931640625,
+    "cold": 2393.98,
+    "warm": 1792.94,
+    "coldReady": 2374.04
+   },
+   {
+    "round": 3,
+    "load": 4.18310546875,
+    "loadAfter": 3.84765625,
+    "cold": 2404.06,
+    "warm": 1783.24,
+    "coldReady": 2384.14
+   },
+   {
+    "round": 4,
+    "load": 3.72021484375,
+    "loadAfter": 3.501953125,
+    "cold": 2388.86,
+    "warm": 1806.56,
+    "coldReady": 2367.76
+   }
+  ],
+  "ort-reduced-1t": [
+   {
+    "round": 0,
+    "load": 4.98828125,
+    "loadAfter": 4.74853515625,
+    "cold": 2098.44,
+    "warm": 162.72,
+    "coldReady": 2076.04
+   },
+   {
+    "round": 1,
+    "load": 3.5439453125,
+    "loadAfter": 3.33984375,
+    "cold": 1930.8,
+    "warm": 157.92,
+    "coldReady": 1908.38
+   },
+   {
+    "round": 2,
+    "load": 2.931640625,
+    "loadAfter": 2.931640625,
+    "cold": 1929.5,
+    "warm": 160.3,
+    "coldReady": 1907.26
+   },
+   {
+    "round": 3,
+    "load": 4.18310546875,
+    "loadAfter": 4.18310546875,
+    "cold": 1929.72,
+    "warm": 177.4,
+    "coldReady": 1907.02
+   },
+   {
+    "round": 4,
+    "load": 3.501953125,
+    "loadAfter": 3.501953125,
+    "cold": 1921.08,
+    "warm": 158.76,
+    "coldReady": 1898.82
+   }
+  ],
+  "ort-reduced-4t": [
+   {
+    "round": 0,
+    "load": 4.74853515625,
+    "loadAfter": 4.74853515625,
+    "cold": 1917.16,
+    "warm": 160.34,
+    "coldReady": 1905.96
+   },
+   {
+    "round": 1,
+    "load": 2.80810546875,
+    "loadAfter": 3.5439453125,
+    "cold": 1928.72,
+    "warm": 152.76,
+    "coldReady": 1918.02
+   },
+   {
+    "round": 2,
+    "load": 2.931640625,
+    "loadAfter": 2.77685546875,
+    "cold": 1921.02,
+    "warm": 153.72,
+    "coldReady": 1910.4
+   },
+   {
+    "round": 3,
+    "load": 4.1123046875,
+    "loadAfter": 4.18310546875,
+    "cold": 1923.76,
+    "warm": 157.18,
+    "coldReady": 1913.1
+   },
+   {
+    "round": 4,
+    "load": 3.501953125,
+    "loadAfter": 3.62158203125,
+    "cold": 1923.04,
+    "warm": 155.74,
+    "coldReady": 1912.7
+   }
+  ],
+  "ort-reduced-1t-int8": [
+   {
+    "round": 0,
+    "load": 4.74853515625,
+    "loadAfter": 4.8486328125,
+    "cold": 1030.12,
+    "warm": 163.24,
+    "coldReady": 1006.74
+   },
+   {
+    "round": 1,
+    "load": 2.80810546875,
+    "loadAfter": 2.80810546875,
+    "cold": 1009.98,
+    "warm": 162.98,
+    "coldReady": 986.64
+   },
+   {
+    "round": 2,
+    "load": 2.77685546875,
+    "loadAfter": 2.77685546875,
+    "cold": 1012.52,
+    "warm": 161.32,
+    "coldReady": 988.76
+   },
+   {
+    "round": 3,
+    "load": 4.1123046875,
+    "loadAfter": 4.1123046875,
+    "cold": 1019.24,
+    "warm": 160.48,
+    "coldReady": 996.02
+   },
+   {
+    "round": 4,
+    "load": 4.6142578125,
+    "loadAfter": 4.6142578125,
+    "cold": 1015.06,
+    "warm": 159.48,
+    "coldReady": 991.26
+   }
+  ],
+  "tract": [
+   {
+    "round": 0,
+    "load": 4.8486328125,
+    "loadAfter": 4.4599609375,
+    "cold": 3491.36,
+    "warm": 2127.16,
+    "coldReady": 3473.86
+   },
+   {
+    "round": 1,
+    "load": 3.052734375,
+    "loadAfter": 2.80810546875,
+    "cold": 3487.72,
+    "warm": 2130.94,
+    "coldReady": 3470.42
+   },
+   {
+    "round": 2,
+    "load": 2.77685546875,
+    "loadAfter": 2.4296875,
+    "cold": 3488.36,
+    "warm": 2148.1,
+    "coldReady": 3470.92
+   },
+   {
+    "round": 3,
+    "load": 2.63818359375,
+    "loadAfter": 4.1123046875,
+    "cold": 3493.78,
+    "warm": 2124.92,
+    "coldReady": 3476.16
+   },
+   {
+    "round": 4,
+    "load": 4.6142578125,
+    "loadAfter": 4.48486328125,
+    "cold": 3490.96,
+    "warm": 2117.9,
+    "coldReady": 3473.52
+   }
+  ],
+  "tract-int8": [
+   {
+    "round": 0,
+    "load": 4.4599609375,
+    "loadAfter": 4.2626953125,
+    "cold": 2600.2,
+    "warm": 2148.48,
+    "coldReady": 2583.2
+   },
+   {
+    "round": 1,
+    "load": 3.2314453125,
+    "loadAfter": 3.052734375,
+    "cold": 2601.72,
+    "warm": 2146.88,
+    "coldReady": 2585.12
+   },
+   {
+    "round": 2,
+    "load": 2.4296875,
+    "loadAfter": 2.87548828125,
+    "cold": 2596.24,
+    "warm": 2148.58,
+    "coldReady": 2579.22
+   },
+   {
+    "round": 3,
+    "load": 2.60693359375,
+    "loadAfter": 2.63818359375,
+    "cold": 2602.34,
+    "warm": 2142.76,
+    "coldReady": 2585.62
+   },
+   {
+    "round": 4,
+    "load": 4.48486328125,
+    "loadAfter": 4.20556640625,
+    "cold": 2600.7,
+    "warm": 2149.24,
+    "coldReady": 2584.02
+   }
+  ],
+  "tract-small": [
+   {
+    "round": 0,
+    "load": 4.2626953125,
+    "loadAfter": 4.0810546875,
+    "cold": 2791.9,
+    "warm": 181.46,
+    "coldReady": 2771.56
+   },
+   {
+    "round": 1,
+    "load": 3.3388671875,
+    "loadAfter": 3.2314453125,
+    "cold": 2494.32,
+    "warm": 182.1,
+    "coldReady": 2473.68
+   },
+   {
+    "round": 2,
+    "load": 3.33984375,
+    "loadAfter": 3.33984375,
+    "cold": 2497.46,
+    "warm": 181.24,
+    "coldReady": 2477.04
+   },
+   {
+    "round": 3,
+    "load": 2.60693359375,
+    "loadAfter": 2.60693359375,
+    "cold": 2476.1,
+    "warm": 179.52,
+    "coldReady": 2457.3
+   },
+   {
+    "round": 4,
+    "load": 4.20556640625,
+    "loadAfter": 4.02880859375,
+    "cold": 2483.24,
+    "warm": 197.34,
+    "coldReady": 2463.1
+   }
+  ],
+  "blood": [
+   {
+    "round": 0,
+    "load": 4.0810546875,
+    "loadAfter": 4.0810546875,
+    "cold": 1651.24,
+    "warm": 150.78,
+    "coldReady": 1626.76
+   },
+   {
+    "round": 1,
+    "load": 3.3388671875,
+    "loadAfter": 3.3388671875,
+    "cold": 1584.34,
+    "warm": 149.48,
+    "coldReady": 1562.32
+   },
+   {
+    "round": 2,
+    "load": 3.33984375,
+    "loadAfter": 3.232421875,
+    "cold": 1578.76,
+    "warm": 151.7,
+    "coldReady": 1558.14
+   },
+   {
+    "round": 3,
+    "load": 2.7470703125,
+    "loadAfter": 2.60693359375,
+    "cold": 1585.32,
+    "warm": 149.06,
+    "coldReady": 1563.24
+   },
+   {
+    "round": 4,
+    "load": 4.02880859375,
+    "loadAfter": 3.7861328125,
+    "cold": 1565.24,
+    "warm": 175.64,
+    "coldReady": 1550.06
+   }
+  ],
+  "blood-int8": [
+   {
+    "round": 0,
+    "load": 4.0810546875,
+    "loadAfter": 4.0810546875,
+    "cold": 663.64,
+    "warm": 146.62,
+    "coldReady": 642.04
+   },
+   {
+    "round": 1,
+    "load": 3.54296875,
+    "loadAfter": 3.3388671875,
+    "cold": 660.26,
+    "warm": 147.32,
+    "coldReady": 637.68
+   },
+   {
+    "round": 2,
+    "load": 3.232421875,
+    "loadAfter": 3.232421875,
+    "cold": 649.7,
+    "warm": 147.6,
+    "coldReady": 628.7
+   },
+   {
+    "round": 3,
+    "load": 2.7470703125,
+    "loadAfter": 2.7470703125,
+    "cold": 656.6,
+    "warm": 146.72,
+    "coldReady": 633.68
+   },
+   {
+    "round": 4,
+    "load": 3.7861328125,
+    "loadAfter": 3.7861328125,
+    "cold": 654.48,
+    "warm": 148.54,
+    "coldReady": 631.8
+   }
+  ]
+ }
+}

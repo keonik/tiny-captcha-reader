@@ -1,0 +1,354 @@
+{
+ "ort-1t": {
+  "engine": {
+   "raw": 14927315,
+   "gzip": 3818799,
+   "brotli": 2472783
+  },
+  "model": {
+   "raw": 3264893,
+   "gzip": 3028762,
+   "brotli": 2992710
+  },
+  "files": {
+   "ort.wasm.min.mjs": {
+    "raw": 53725,
+    "gzip": 17161,
+    "brotli": 15409
+   },
+   "ort-wasm-simd-threaded.mjs": {
+    "raw": 24738,
+    "gzip": 9159,
+    "brotli": 8138
+   },
+   "ort-wasm-simd-threaded.wasm": {
+    "raw": 14848852,
+    "gzip": 3792479,
+    "brotli": 2449236
+   }
+  }
+ },
+ "ort-4t": {
+  "engine": {
+   "raw": 14927315,
+   "gzip": 3818799,
+   "brotli": 2472783
+  },
+  "model": {
+   "raw": 3264893,
+   "gzip": 3028762,
+   "brotli": 2992710
+  },
+  "files": {
+   "ort.wasm.min.mjs": {
+    "raw": 53725,
+    "gzip": 17161,
+    "brotli": 15409
+   },
+   "ort-wasm-simd-threaded.mjs": {
+    "raw": 24738,
+    "gzip": 9159,
+    "brotli": 8138
+   },
+   "ort-wasm-simd-threaded.wasm": {
+    "raw": 14848852,
+    "gzip": 3792479,
+    "brotli": 2449236
+   }
+  }
+ },
+ "ort-webgpu": {
+  "engine": {
+   "raw": 28871937,
+   "gzip": 7142525,
+   "brotli": 4351714
+  },
+  "model": {
+   "raw": 3264893,
+   "gzip": 3028762,
+   "brotli": 2992710
+  },
+  "files": {
+   "ort.webgpu.min.mjs": {
+    "raw": 70742,
+    "gzip": 21897,
+    "brotli": 19463
+   },
+   "ort-wasm-simd-threaded.asyncify.mjs": {
+    "raw": 53457,
+    "gzip": 19380,
+    "brotli": 16764
+   },
+   "ort-wasm-simd-threaded.asyncify.wasm": {
+    "raw": 28747738,
+    "gzip": 7101248,
+    "brotli": 4315487
+   }
+  }
+ },
+ "ort-1t-int8": {
+  "engine": {
+   "raw": 14927315,
+   "gzip": 3818799,
+   "brotli": 2472783
+  },
+  "model": {
+   "raw": 832575,
+   "gzip": 744938,
+   "brotli": 733434
+  },
+  "files": {
+   "ort.wasm.min.mjs": {
+    "raw": 53725,
+    "gzip": 17161,
+    "brotli": 15409
+   },
+   "ort-wasm-simd-threaded.mjs": {
+    "raw": 24738,
+    "gzip": 9159,
+    "brotli": 8138
+   },
+   "ort-wasm-simd-threaded.wasm": {
+    "raw": 14848852,
+    "gzip": 3792479,
+    "brotli": 2449236
+   }
+  }
+ },
+ "ort-1t-int8-compute": {
+  "engine": {
+   "raw": 14927315,
+   "gzip": 3818799,
+   "brotli": 2472783
+  },
+  "model": {
+   "raw": 864258,
+   "gzip": 752260,
+   "brotli": 738174
+  },
+  "files": {
+   "ort.wasm.min.mjs": {
+    "raw": 53725,
+    "gzip": 17161,
+    "brotli": 15409
+   },
+   "ort-wasm-simd-threaded.mjs": {
+    "raw": 24738,
+    "gzip": 9159,
+    "brotli": 8138
+   },
+   "ort-wasm-simd-threaded.wasm": {
+    "raw": 14848852,
+    "gzip": 3792479,
+    "brotli": 2449236
+   }
+  }
+ },
+ "ort-reduced-1t": {
+  "engine": {
+   "raw": 1375225,
+   "gzip": 508103,
+   "brotli": 390688
+  },
+  "model": {
+   "raw": 3285176,
+   "gzip": 3035494,
+   "brotli": 2996774
+  },
+  "files": {
+   "ort.wasm.min.mjs": {
+    "raw": 53725,
+    "gzip": 17161,
+    "brotli": 15409
+   },
+   "ort-wasm-simd-threaded.mjs": {
+    "raw": 19513,
+    "gzip": 8024,
+    "brotli": 7223
+   },
+   "ort-wasm-simd-threaded.wasm": {
+    "raw": 1301987,
+    "gzip": 482918,
+    "brotli": 368056
+   }
+  }
+ },
+ "ort-reduced-4t": {
+  "engine": {
+   "raw": 1375225,
+   "gzip": 508103,
+   "brotli": 390688
+  },
+  "model": {
+   "raw": 3285176,
+   "gzip": 3035494,
+   "brotli": 2996774
+  },
+  "files": {
+   "ort.wasm.min.mjs": {
+    "raw": 53725,
+    "gzip": 17161,
+    "brotli": 15409
+   },
+   "ort-wasm-simd-threaded.mjs": {
+    "raw": 19513,
+    "gzip": 8024,
+    "brotli": 7223
+   },
+   "ort-wasm-simd-threaded.wasm": {
+    "raw": 1301987,
+    "gzip": 482918,
+    "brotli": 368056
+   }
+  }
+ },
+ "ort-reduced-1t-int8": {
+  "engine": {
+   "raw": 1375225,
+   "gzip": 508103,
+   "brotli": 390688
+  },
+  "model": {
+   "raw": 870600,
+   "gzip": 754118,
+   "brotli": 739491
+  },
+  "files": {
+   "ort.wasm.min.mjs": {
+    "raw": 53725,
+    "gzip": 17161,
+    "brotli": 15409
+   },
+   "ort-wasm-simd-threaded.mjs": {
+    "raw": 19513,
+    "gzip": 8024,
+    "brotli": 7223
+   },
+   "ort-wasm-simd-threaded.wasm": {
+    "raw": 1301987,
+    "gzip": 482918,
+    "brotli": 368056
+   }
+  }
+ },
+ "tract": {
+  "engine": {
+   "raw": 16704714,
+   "gzip": 4662836,
+   "brotli": 2653968
+  },
+  "model": {
+   "raw": 3264893,
+   "gzip": 3028762,
+   "brotli": 2992710
+  },
+  "files": {
+   "tract.js": {
+    "raw": 468,
+    "gzip": 280,
+    "brotli": 240
+   },
+   "tract.wasm": {
+    "raw": 16704246,
+    "gzip": 4662556,
+    "brotli": 2653728
+   }
+  }
+ },
+ "tract-int8": {
+  "engine": {
+   "raw": 16704714,
+   "gzip": 4662836,
+   "brotli": 2653968
+  },
+  "model": {
+   "raw": 832575,
+   "gzip": 744938,
+   "brotli": 733434
+  },
+  "files": {
+   "tract.js": {
+    "raw": 468,
+    "gzip": 280,
+    "brotli": 240
+   },
+   "tract.wasm": {
+    "raw": 16704246,
+    "gzip": 4662556,
+    "brotli": 2653728
+   }
+  }
+ },
+ "tract-small": {
+  "engine": {
+   "raw": 7141378,
+   "gzip": 2216580,
+   "brotli": 1493623
+  },
+  "model": {
+   "raw": 3264893,
+   "gzip": 3028762,
+   "brotli": 2992710
+  },
+  "files": {
+   "tract.js": {
+    "raw": 468,
+    "gzip": 280,
+    "brotli": 240
+   },
+   "tract-z.wasm": {
+    "raw": 7140910,
+    "gzip": 2216300,
+    "brotli": 1493383
+   }
+  }
+ },
+ "blood": {
+  "engine": {
+   "raw": 28568,
+   "gzip": 12615,
+   "brotli": 10897
+  },
+  "model": {
+   "raw": 3259312,
+   "gzip": 3027035,
+   "brotli": 2990993
+  },
+  "files": {
+   "blood.js": {
+    "raw": 1068,
+    "gzip": 609,
+    "brotli": 542
+   },
+   "engine.wasm": {
+    "raw": 27500,
+    "gzip": 12006,
+    "brotli": 10355
+   }
+  }
+ },
+ "blood-int8": {
+  "engine": {
+   "raw": 28568,
+   "gzip": 12615,
+   "brotli": 10897
+  },
+  "model": {
+   "raw": 823588,
+   "gzip": 742898,
+   "brotli": 731423
+  },
+  "files": {
+   "blood.js": {
+    "raw": 1068,
+    "gzip": 609,
+    "brotli": 542
+   },
+   "engine.wasm": {
+    "raw": 27500,
+    "gzip": 12006,
+    "brotli": 10355
+   }
+  }
+ }
+}

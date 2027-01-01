@@ -3,6 +3,8 @@ Copyright 2026 John Fay
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
+The trained model that the browser demo ships (demo/README.md) is under the same licence.
+
 Vendored fonts keep their own licences, found beside each file under fonts/:
 
 - DejaVu Sans Bold: Bitstream Vera terms, DejaVu changes in the public domain (fonts/dejavu/LICENSE)

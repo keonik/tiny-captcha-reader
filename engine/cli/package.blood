@@ -1,0 +1,6 @@
+Package {
+    name: "reader_engine.cli"
+    version: "0.1.0"
+    entry: "reader_engine.cli.main"
+    deps: [Dep { name: "reader_engine" }]
+}
